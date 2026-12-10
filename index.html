@@ -1,137 +1,109 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
 <head>
-<meta charset="utf-8">
-<title>Чек-лист на Раджаб 1448</title>
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<style>
-:root{--bg:#f7f5ef;--card:#fff;--text:#1f2a24;--muted:#6b756e;--accent:#1f7a5a;--line:#e1ded3;--hl:#e7f4ee}
-@media (prefers-color-scheme:dark){:root{--bg:#121815;--card:#1b2420;--text:#e8eee9;--muted:#9aa89f;--accent:#4cc79a;--line:#2c3832;--hl:#1d3329}}
-body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
-main{max-width:640px;margin:0 auto;padding:20px 16px 40px}
-h1{font-size:1.5rem;margin:0 0 4px}h2{font-size:1.05rem;margin:0 0 10px}
-.sub{color:var(--muted);margin:0 0 16px;font-size:.92rem}
-.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:16px}
-.bar{height:8px;background:var(--line);border-radius:8px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .25s}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center;margin-bottom:12px}
-.grid b{display:block;font-size:1.4rem;color:var(--accent)}.grid span{font-size:.8rem;color:var(--muted)}
-.row{margin:8px 0;font-size:.9rem}.row div:first-child{display:flex;justify-content:space-between}
-details{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:8px}
-details.today{border-color:var(--accent);background:var(--hl)}
-summary{cursor:pointer;padding:12px 14px;display:flex;justify-content:space-between;gap:8px;list-style:none;font-weight:600}
-summary::-webkit-details-marker{display:none}
-summary small{color:var(--muted);font-weight:400;white-space:nowrap}
-.tag{color:var(--accent);font-size:.8rem}
-ul{list-style:none;margin:0;padding:0 14px 12px}li{padding:6px 0}
-label{display:flex;gap:10px;align-items:flex-start;cursor:pointer}
-input{width:20px;height:20px;margin-top:2px;accent-color:var(--accent);flex:none}
-input:checked+span{color:var(--muted);text-decoration:line-through}
-button{background:none;border:1px solid var(--line);color:var(--muted);border-radius:8px;padding:6px 10px;font:inherit;font-size:.85rem;cursor:pointer;margin:8px 6px 0 0}
-.note{color:var(--muted);font-size:.85rem;margin-top:18px}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#12372A" />
+  <title>Месяц Раджаб — Трекер поклонений</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+  <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+  <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
+  <style>
+    :root{--green:#12372a;--green2:#1d4d3c;--gold:#c9a968;--cream:#f7f4ed;--beige:#ebe4d5;--ink:#183129}
+    *{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Manrope,sans-serif}button,input,textarea{font:inherit}
+    .serif{font-family:"Cormorant Garamond",serif}.pattern{background-color:#12372a;background-image:radial-gradient(circle at 1px 1px,rgba(201,169,104,.13) 1px,transparent 0);background-size:22px 22px}
+    .card{background:rgba(255,255,255,.88);border:1px solid rgba(18,55,42,.08);border-radius:22px;box-shadow:0 12px 35px rgba(35,55,46,.06)}
+    .nav{border:1px solid rgba(255,255,255,.1)}.nav button.active{background:rgba(201,169,104,.18);color:#f1dda9}
+    .task{transition:.25s ease}.task:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(35,55,46,.08)}
+    .check{width:24px;height:24px;border-radius:8px;border:1.5px solid #cbd5cf;display:grid;place-items:center;cursor:pointer;transition:.2s}.check.on{background:var(--green);border-color:var(--green);color:white}
+    input,textarea{outline:none}.field{border:1px solid #dedccf;border-radius:12px;background:white;padding:10px 12px}.field:focus{border-color:#8da89c;box-shadow:0 0 0 3px rgba(18,55,42,.07)}
+    .progress-ring{transform:rotate(-90deg)}.progress-ring circle{transition:stroke-dashoffset .6s ease}
+    .day{aspect-ratio:1;border-radius:14px;border:1px solid #e4e1d5;background:white;display:flex;align-items:center;justify-content:center;position:relative;color:#66736d}.day.today{border:2px solid var(--gold);color:var(--green);font-weight:800}.day.done{background:#eaf2ed;color:#1d4d3c}.day.fast:after{content:"";position:absolute;bottom:5px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+    .bar{height:8px;border-radius:99px;background:#ebeae3;overflow:hidden}.bar>i{height:100%;display:block;border-radius:99px;background:linear-gradient(90deg,#1d4d3c,#b69a57);transition:width .45s}
+    .modal{position:fixed;inset:0;background:rgba(12,31,24,.45);backdrop-filter:blur(8px);display:grid;place-items:center;z-index:50;padding:18px}.modal>div{max-width:460px;width:100%}
+    ::-webkit-scrollbar{width:8px}::-webkit-scrollbar-thumb{background:#b7bda9;border-radius:8px}
+  </style>
 </head>
 <body>
-<main>
-<h1>Раджаб 1448: чек-лист</h1>
-<p class="sub">10 декабря 2026 – 8 января 2027 · 30 дней</p>
+<div id="root"></div>
+<script type="text/babel">
+const {useEffect,useMemo,useRef,useState}=React;
+const START=new Date(2026,11,10); const END=new Date(2027,0,8); const DAYS=30;
+const taskDefs=[
+ {key:'quran',title:'Коран',desc:'Прочитать минимум 1 страницу',icon:'☾',type:'number',goal:1},
+ {key:'morning',title:'Утренние азкары',desc:'Вспомнить утреннее правило',icon:'☀'},
+ {key:'istighfar',title:'Истигфар',desc:'Цель: 100 раз',icon:'∞',type:'counter',goal:100},
+ {key:'names',title:'Имена Аллаха',desc:'Выучить 3 имени',icon:'✦',type:'names'},
+ {key:'charity',title:'Садака',desc:'Совершить милостыню',icon:'♡'},
+ {key:'dua',title:'Дуа',desc:'Сделать личную дуa',icon:'◌'},
+ {key:'reading',title:'Полезная книга',desc:'Читайте 20 минут',icon:'▤',type:'reading'},
+ {key:'evening',title:'Вечерние азкары',desc:'Вспомнить вечернее правило',icon:'☼'},
+ {key:'tahajjud',title:'Тахаджуд',desc:'Совершить ночной намаз',icon:'◐'}
+];
+const ruMonths=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const ruWeek=['вс','пн','вт','ср','чт','пт','сб'];
+const emptyDay={quran:0,morning:false,istighfar:0,names:[],charity:false,dua:false,reading:0,evening:false,tahajjud:false,note:'',fastIntention:false,fastDone:false};
+const pad=n=>String(n).padStart(2,'0');
+function dateForDay(n){return new Date(2026,11,9+n)}
+function rajabDay(){const now=new Date();now.setHours(0,0,0,0);const diff=Math.floor((now-START)/86400000)+1;return Math.max(1,Math.min(30,diff));}
+function isHijriFast(n){const d=dateForDay(n),dow=d.getDay();return (n>=13&&n<=15)||dow===1||dow===4}
+function uid(){return 'local-'+Math.random().toString(36).slice(2)}
 
-<div class="card">
-  <h2>Анализ</h2>
-  <div class="grid">
-    <div><b id="sPct">0%</b><span>выполнено</span></div>
-    <div><b id="sFull">0</b><span>полных дней</span></div>
-    <div><b id="sStreak">0</b><span>дней подряд</span></div>
-  </div>
-  <div class="bar"><i id="pbar"></i></div>
-  <div id="ptext" class="sub" style="margin-top:6px"></div>
-  <div id="rates"></div>
-  <div id="fastStat" class="sub"></div>
-</div>
+function Ring({value,size=150}){const r=55,c=2*Math.PI*r,offset=c-(Math.min(100,Math.max(0,value))/100)*c;return <div className="relative" style={{width:size,height:size}}><svg className="progress-ring" width={size} height={size} viewBox="0 0 130 130"><circle cx="65" cy="65" r={r} fill="none" stroke="#ebeae3" strokeWidth="9"/><circle cx="65" cy="65" r={r} fill="none" stroke="#c9a968" strokeWidth="9" strokeLinecap="round" strokeDasharray={c} strokeDashoffset={offset}/></svg><div className="absolute inset-0 grid place-items-center text-center"><div><b className="serif text-4xl text-[#12372A]">{value}%</b><div className="text-[10px] uppercase tracking-[.18em] text-gray-400">прогресс</div></div></div></div>}
 
-<div id="days"></div>
-<button id="exp">Скачать прогресс</button><button id="imp">Загрузить прогресс</button><button id="reset">Сбросить</button>
-<input type="file" id="file" accept=".json" hidden>
-<p class="note">Прогресс хранится в браузере на этом устройстве. Чтобы перенести его на другое, скачайте файл и загрузите там. Даты примерные: начало месяца зависит от наблюдения луны. Задания добровольные, подбирайте посильное.</p>
-</main>
-<script>
-var KEY="rajab1448";
-var core=["Коран: одна страница (утром)","Утренние азкары","Истигфар — 100 раз","Выучить три имени Аллаха","Садака","Дуа","Чтение книги — 20 минут","Вечерние азкары","Тахаджуд"];
-var months=["декабря","января"],wd=["вс","пн","вт","ср","чт","пт","сб"];
-var st={};try{st=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(e){}
-function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
-var start=new Date(2026,11,10),now=new Date();now.setHours(0,0,0,0);
-var rawToday=Math.round((now-start)/864e5)+1;
-var elapsed=Math.max(0,Math.min(30,rawToday));
-var todayN=Math.min(Math.max(rawToday,1),30);
-var fastDays=[];
-var box=document.getElementById("days");
+function App(){
+ const [view,setView]=useState('dashboard'); const [selected,setSelected]=useState(rajabDay());
+ const [user,setUser]=useState(null); const [sessionReady,setSessionReady]=useState(false); const [cloud,setCloud]=useState(()=>{try{return JSON.parse(localStorage.getItem('rajab_cloud')||'null')}catch{return null}});
+ const [sb,setSb]=useState(null); const [days,setDays]=useState(()=>{try{return JSON.parse(localStorage.getItem('rajab_days')||'{}')}catch{return {}}});
+ const [authModal,setAuthModal]=useState(false); const [setupModal,setSetupModal]=useState(false); const [toast,setToast]=useState('');
+ const [authMode,setAuthMode]=useState('login'); const [email,setEmail]=useState(''); const [password,setPassword]=useState('');
+ const [authBusy,setAuthBusy]=useState(false); const [cloudUrl,setCloudUrl]=useState(cloud?.url||''); const [cloudKey,setCloudKey]=useState(cloud?.key||'');
 
-for(var n=1;n<=30;n++){
-  var d=new Date(2026,11,9+n),g=d.getDay(),tasks=[],tag="";
-  if(n>=13&&n<=15){tasks.push({k:n+"-f",t:"Белый день: добровольный пост (по желанию)"});tag="белый день";fastDays.push(n)}
-  else if(g==1||g==4){tasks.push({k:n+"-f",t:"Добровольный пост (по желанию)"});tag="пост";fastDays.push(n)}
-  core.forEach(function(t,i){tasks.push({k:n+"-c"+i,t:t})});
-  var det=document.createElement("details");
-  if(n==todayN&&rawToday>=1&&rawToday<=30){det.className="today";det.open=true}
-  var s=document.createElement("summary");
-  s.innerHTML="<span>День "+n+(tag?' <span class="tag">· '+tag+"</span>":"")+"</span><small>"+wd[g]+", "+d.getDate()+" "+months[d.getMonth()?1:0]+"</small>";
-  det.appendChild(s);
-  var ul=document.createElement("ul");
-  tasks.forEach(function(tk){
-    var li=document.createElement("li"),lb=document.createElement("label"),cb=document.createElement("input");
-    cb.type="checkbox";cb.checked=!!st[tk.k];cb.dataset.k=tk.k;
-    cb.onchange=function(){if(cb.checked)st[tk.k]=1;else delete st[tk.k];save();upd()};
-    var sp=document.createElement("span");sp.textContent=tk.t;
-    lb.appendChild(cb);lb.appendChild(sp);li.appendChild(lb);ul.appendChild(li)});
-  det.appendChild(ul);box.appendChild(det);
+ useEffect(()=>{if(cloud?.url&&cloud?.key&&window.supabase){try{const client=window.supabase.createClient(cloud.url,cloud.key);setSb(client);setSessionReady(true)}catch(e){setSessionReady(true)}}else setSessionReady(true)},[]);
+ useEffect(()=>{if(!sb)return;sb.auth.getSession().then(({data})=>setUser(data.session?.user||null));const {data:{subscription}}=sb.auth.onAuthStateChange((_e,s)=>setUser(s?.user||null));return()=>subscription.unsubscribe()},[sb]);
+ useEffect(()=>{if(!sb||!user)return;(async()=>{const {data,error}=await sb.from('rajab_days').select('*').eq('user_id',user.id);if(!error&&data){const mapped={};data.forEach(r=>mapped[r.day]=r.data||emptyDay);setDays(mapped)}})()},[sb,user]);
+ useEffect(()=>{if(!cloud) localStorage.setItem('rajab_days',JSON.stringify(days))},[days,cloud]);
+
+ function flash(t){setToast(t);setTimeout(()=>setToast(''),2200)}
+ function notifySave(){flash('Сохранено автоматически')}
+ async function saveDay(n,patch){const next={...(emptyDay,...(days[n]||{})),...patch};const all={...days,[n]:next};setDays(all);if(cloud)localStorage.setItem('rajab_days',JSON.stringify(all));if(sb&&user){await sb.from('rajab_days').upsert({user_id:user.id,day:n,data:next},{onConflict:'user_id,day'}).then(r=>{if(r.error)flash('Ошибка облачного сохранения')})}}
+ function updateDay(n,key,val){saveDay(n,{[key]:val});notifySave()}
+
+ async function connectCloud(e){e.preventDefault();try{const client=window.supabase.createClient(cloudUrl.trim(),cloudKey.trim());setSb(client);const cfg={url:cloudUrl.trim(),key:cloudKey.trim()};localStorage.setItem('rajab_cloud',JSON.stringify(cfg));setCloud(cfg);setSetupModal(false);flash('Supabase подключён')}catch{flash('Проверьте URL и anon key')}}
+ async function authenticate(e){e.preventDefault();setAuthBusy(true);if(!sb){flash('Сначала подключите Supabase');setSetupModal(true);setAuthBusy(false);return}const fn=authMode==='login'?sb.auth.signInWithPassword({email,password}):sb.auth.signUp({email,password});const {error}=await fn();setAuthBusy(false);if(error)flash(error.message);else{setAuthModal(false);flash(authMode==='login'?'Добро пожаловать':'Проверьте email для подтверждения')}}
+ async function logout(){if(sb)await sb.auth.signOut();setUser(null);flash('Вы вышли')}
+
+ const stats=useMemo(()=>{let done=0,total=0,full=0,quran=0,ist=0,reading=0,fast=0,morning=0,evening=0,tah=0,nameCount=0;const today=rajabDay();for(let n=1;n<=today;n++){const d={...emptyDay,...days[n]};for(const t of taskDefs){const val=d[t.key];const ok=t.type==='counter'?val>=t.goal:t.type==='number'?val>=1:t.type==='names'?d.names?.length>=3:t.type==='reading'?val>=20:!!val;if(ok)done++}total+=taskDefs.length;if(taskDefs.every(t=>{const val=d[t.key];return t.type==='counter'?val>=t.goal:t.type==='number'?val>=1:t.type==='names'?d.names?.length>=3:t.type==='reading'?val>=20:!!val}))full++;quran+=(Number(d.quran)||0);ist+=(Number(d.istighfar)||0);reading+=(Number(d.reading)||0);morning+=d.morning?1:0;evening+=d.evening?1:0;tah+=d.tahajjud?1:0;fast+=d.fastDone?1:0;nameCount+=d.names?.length||0}return {month:total?Math.round(done/total*100):0,todayDone:0,full,quran,ist,reading,fast,morning,evening,tah,nameCount}},[days]);
+ const todayData={...emptyDay,...(days[rajabDay()]||{})};const todayDone=taskDefs.filter(t=>{const v=todayData[t.key];return t.type==='counter'?v>=t.goal:t.type==='number'?v>=1:t.type==='names'?todayData.names?.length>=3:t.type==='reading'?v>=20:!!v}).length;
+ const todayPct=Math.round(todayDone/taskDefs.length*100);
+
+ function TaskCard({t,n,d}){const [namesOpen,setNamesOpen]=useState(false);const val=d[t.key];const done=t.type==='counter'?val>=t.goal:t.type==='number'?val>=1:t.type==='names'?d.names?.length>=3:t.type==='reading'?val>=20:!!val;
+  return <div className="task card p-4 md:p-5"><div className="flex items-start gap-3"><button className={`check ${done?'on':''}`} onClick={()=>{if(t.type==='counter')updateDay(n,t.key,done?0:t.goal);else if(t.type==='number')updateDay(n,t.key,done?0:1);else if(t.type==='reading')updateDay(n,t.key,done?0:20);else if(t.type==='names'){setNamesOpen(!done)}else updateDay(n,t.key,!val)}}>{done?'✓':''}</button><div className="min-w-0 flex-1"><div className="flex justify-between gap-3"><div><div className="font-bold">{t.title}</div><div className="text-xs text-gray-500 mt-1">{t.desc}</div></div><span className="text-xl text-[#c9a968]">{t.icon}</span></div>
+  {t.type==='counter'&&<div className="mt-4"><div className="flex items-center gap-2"><button className="field px-3" onClick={()=>updateDay(n,t.key,Math.max(0,val-1))}>−</button><input className="field w-20 text-center" type="number" min="0" max="100" value={val||0} onChange={e=>updateDay(n,t.key,Math.min(100,Math.max(0,+e.target.value||0)))}/><button className="field px-3" onClick={()=>updateDay(n,t.key,Math.min(100,(val||0)+1))}>+1</button><b className="text-sm ml-auto">{val||0}/100</b></div><div className="bar mt-3"><i style={{width:`${Math.min(100,(val||0))}%`}}/></div></div>}
+  {t.type==='number'&&<div className="mt-4 flex items-center gap-3"><span className="text-sm text-gray-500">Страниц:</span><input className="field w-24" type="number" min="0" value={val||0} onChange={e=>updateDay(n,t.key,Math.max(0,+e.target.value||0))}/><span className="text-xs text-[#9b8250]">Цель 1+</span></div>}
+  {t.type==='reading'&&<div className="mt-4 flex items-center gap-3"><button className="field px-3" onClick={()=>updateDay(n,t.key,Math.max(0,(val||0)-5))}>−5</button><input className="field w-24 text-center" type="number" min="0" max="300" value={val||0} onChange={e=>updateDay(n,t.key,Math.max(0,+e.target.value||0))}/><button className="field px-3" onClick={()=>updateDay(n,t.key,(val||0)+5)}>+5</button><span className="text-xs text-gray-500">мин.</span></div>}
+  {t.type==='names'&&<div className="mt-4"><button className="text-sm text-[#1d4d3c] font-bold" onClick={()=>setNamesOpen(!namesOpen)}>{namesOpen?'Скрыть поля':'Записать имена'} · {d.names?.length||0}/3</button>{namesOpen&&<div className="mt-3 space-y-2">{[0,1,2].map(i=><input key={i} className="field w-full" placeholder={`Имя ${i+1} и краткий смысл`} value={d.names?.[i]?.name||''} onChange={e=>{const names=[...(d.names||[])];names[i]={...(names[i]||{}),name:e.target.value};updateDay(n,'names',names.filter(x=>x?.name))}}/>)}</div>}</div>}
+ </div></div><textarea className="field w-full mt-3 text-sm resize-none" rows="2" placeholder="Заметка…" value={d.note||''} onChange={e=>updateDay(n,'note',e.target.value)}/></div>
 }
 
-function dayFull(n){for(var i=0;i<core.length;i++)if(!st[n+"-c"+i])return false;return true}
-
-function upd(){
-  var possible=elapsed*core.length,done=0,full=0,perTask=core.map(function(){return 0});
-  for(var n=1;n<=elapsed;n++){
-    core.forEach(function(_,i){if(st[n+"-c"+i]){done++;perTask[i]++}});
-    if(dayFull(n))full++;
-  }
-  var pct=possible?Math.round(done/possible*100):0;
-  var streak=0,from=elapsed;
-  if(from>=1&&!dayFull(from))from--;
-  for(var n=from;n>=1&&dayFull(n);n--)streak++;
-  document.getElementById("sPct").textContent=pct+"%";
-  document.getElementById("sFull").textContent=full;
-  document.getElementById("sStreak").textContent=streak;
-  document.getElementById("pbar").style.width=pct+"%";
-  document.getElementById("ptext").textContent=elapsed?("Прошло дней: "+elapsed+" из 30 · отмечено "+done+" из "+possible):"Месяц ещё не начался";
-  var order=core.map(function(t,i){return {t:t,r:elapsed?Math.round(perTask[i]/elapsed*100):0}}).sort(function(a,b){return b.r-a.r});
-  var h="";order.forEach(function(o){h+='<div class="row"><div><span>'+o.t+'</span><span>'+o.r+'%</span></div><div class="bar"><i style="width:'+o.r+'%"></i></div></div>'});
-  document.getElementById("rates").innerHTML=h;
-  var fe=fastDays.filter(function(n){return n<=elapsed}),fd=fe.filter(function(n){return st[n+"-f"]}).length;
-  document.getElementById("fastStat").textContent=fe.length?("Постов по желанию: "+fd+" из "+fe.length+" возможных"):"";
+ const dDisplay=dateForDay(selected);const selectedData={...emptyDay,...(days[selected]||{})};
+ return <div className="min-h-screen md:flex"><aside className="pattern text-white md:w-[270px] md:min-h-screen p-5 md:p-7 md:sticky md:top-0"><div className="flex md:block items-center justify-between"><div><div className="text-[#c9a968] text-xs tracking-[.22em] uppercase">Tracker</div><h1 className="serif text-3xl md:text-4xl mt-1">Месяц Раджаб</h1></div><button className="md:hidden border border-white/20 rounded-xl px-3 py-2" onClick={()=>setAuthModal(true)}>⌑</button></div><nav className="nav mt-6 md:mt-10 rounded-2xl p-1.5 flex md:flex-col gap-1"><button className={`flex-1 md:flex-none text-left px-4 py-3 rounded-xl ${view==='dashboard'?'active':''}`} onClick={()=>setView('dashboard')}>Главная</button><button className="flex-1 md:flex-none text-left px-4 py-3 rounded-xl" onClick={()=>setView('fast')}>Пост</button><button className={`flex-1 md:flex-none text-left px-4 py-3 rounded-xl ${view==='statistics'?'active':''}`} onClick={()=>setView('statistics')}>Статистика</button></nav><div className="hidden md:block mt-10"><div className="text-xs text-white/50">Сохранение</div><div className="mt-2 text-sm">{cloud?'☁️ Облачный режим':'На этом устройстве'}</div><button className="mt-5 text-sm text-[#e5c982]" onClick={()=>setSetupModal(true)}>Настроить Supabase</button></div><div className="hidden md:block absolute bottom-7 left-7 right-7"><button className="w-full rounded-xl border border-white/15 py-3 text-sm" onClick={()=>user?logout():setAuthModal(true)}>{user?'Выйти':'Войти / Регистрация'}</button></div></aside>
+ <main className="flex-1 p-4 md:p-8 lg:p-10 max-w-[1500px] mx-auto"><header className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-7"><div><div className="text-xs uppercase tracking-[.2em] text-[#9b8250]">Сегодня · Раджаб {rajabDay()} / 30</div><h2 className="serif text-4xl md:text-5xl mt-1">{view==='statistics'?'Статистика':view==='fast'?'Пост':'Добрый день'}</h2></div><div className="flex gap-2 items-center"><button className="card px-4 py-3 text-sm" onClick={()=>setSetupModal(true)}>☁️ Cloud</button><button className="card px-4 py-3 text-sm" onClick={()=>setAuthModal(true)}>{user?user.email:'Войти'}</button></div></header>
+ {view==='dashboard'&&<><section className="grid lg:grid-cols-[1fr_300px] gap-5"><div className="card p-5 md:p-7"><div className="flex flex-col md:flex-row justify-between gap-6"><div><div className="text-sm text-gray-500">{dDisplay.getDate()} {ruMonths[dDisplay.getMonth()-?0:dDisplay.getMonth()]}, {dDisplay.getFullYear()} · {ruWeek[dDisplay.getDay()]}</div><h3 className="serif text-3xl mt-2">День месяца Раджаба</h3><div className="mt-5 grid grid-cols-3 gap-3"><div><b className="text-2xl text-[#12372A]">{todayDone}</b><div className="text-xs text-gray-500">из 9 задач</div></div><div><b className="text-2xl text-[#12372A]">{stats.month}%</b><div className="text-xs text-gray-500">за месяц</div></div><div><b className="text-2xl text-[#12372A]">{stats.full}</b><div className="text-xs text-gray-500">полных дней</div></div></div></div><Ring value={todayPct}/></div></div><div className="card p-5"><h3 className="font-bold mb-4">Календарь Раджаба</h3><div className="grid grid-cols-7 gap-2">{Array.from({length:30},(_,i)=>i+1).map(n=>{const st=days[n],done=taskDefs.filter(t=>{const v=st?.[t.key];return t.type==='counter'?v>=t.goal:t.type==='number'?v>=1:t.type==='names'?st.names?.length>=3:t.type==='reading'?v>=20:!!v}).length>=7;return <button key={n} title={`День ${n}`} className={`day ${n===selected?'today':''} ${done?'done':''} ${isHijriFast(n)?'fast':''}`} onClick={()=>setSelected(n)}>{n}</button>})}</div><div className="flex gap-4 mt-4 text-xs text-gray-500"><span>● выполнено</span><span className="text-[#c9a968]">• пост</span></div></div></section>
+ <section className="mt-5"><div className="flex items-center justify-between mb-4"><div><div className="text-xs text-[#9b8250] uppercase tracking-widest">Ежедневный чек-лист</div><h3 className="serif text-3xl">День {selected} · {ruWeek[dDisplay.getDay()]}</h3></div><button className="text-sm text-gray-500" onClick={()=>setSelected(rajabDay())}>К сегодняшнему</button></div><div className="grid md:grid-cols-2 xl:grid-cols-3 gap-4">{taskDefs.map(t=><TaskCard key={t.key} t={t} n={selected} d={selectedData}/>)}</div></section></>}
+ {view==='fast'&&<section className="card p-5 md:p-8"><div className="flex flex-col lg:flex-row gap-8"><div className="flex-1"><div className="text-xs uppercase tracking-widest text-[#9b8250]">Раздел поста</div><h3 className="serif text-4xl mt-2">Намерение и выполнение</h3><p class="mt-3 text-gray-500">Понедельник и четверг, а также 13, 14 и 15 числа Раджаба выделены в календаре.</p><div className="grid grid-cols-7 gap-2 mt-7">{Array.from({length:30},(_,i)=>i+1).map(n=>{const eligible=isHijriFast(n);const st=days[n];return <button key={n} className={`day ${eligible?'fast':''} ${st?.fastDone?'done':''}`} onClick={()=>setSelected(n)}><span>{n}</span></button>})}</div></div><div className="lg:w-[360px]"><div className="bg-[#f3efe3] rounded-2xl p-5"><div className="text-sm text-gray-500">Выбранный день · {selected}</div><h4 className="serif text-3xl mt-1">{isHijriFast(selected)?'Рекомендуемый день поста':'Обычный день'}</h4><label className="flex gap-3 mt-5 cursor-pointer"><button className={`check ${selectedData.fastIntention?'on':''}`} onClick={()=>updateDay(selected,'fastIntention',!selectedData.fastIntention)}>{selectedData.fastIntention?'✓':''}</button><span>Намерение поститься</span></label><label className="flex gap-3 mt-4 cursor-pointer"><button className={`check ${selectedData.fastDone?'on':''}`} onClick={()=>updateDay(selected,'fastDone',!selectedData.fastDone)}>{selectedData.fastDone?'✓':''}</button><span>Пост выполнен</span></label></div><div className="card mt-4 p-5"><div className="text-sm text-gray-500">Выполнено постов за месяц</div><b className="serif text-5xl text-[#12372A]">{stats.fast}</b></div></div></div></section>}
+ {view==='statistics'&&<section><div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">{[[stats.month+'%','Общий процент'],[stats.quran,'Страниц Корана'],[stats.ist,'Истигфар всего'],[stats.nameCount,'Изучено имён'] ,[stats.morning,'Дней с утренними азкарами'],[stats.evening,'Дней с вечерними азкарами'],[stats.fast,'Выполнено постов'],[stats.reading,'Минут чтения'],[stats.tah,'Дней с тахаджудом']].map(([v,l])=> <div className="card p-5" key={l}><b className="serif text-4xl text-[#12372A]">{v}</b><div className="text-xs text-gray-500 mt-2">{l}</div></div>)}</div><div className="card p-5 mt-5"><h3 className="font-bold mb-5">Прогресс по дням</h3><div className="flex items-end gap-1 h-48">{Array.from({length:rajabDay()},(_,i)=>i+1).map(n=>{const d={...emptyDay,...days[n]},count=taskDefs.filter(t=>{const v=d[t.key];return t.type==='counter'?v>=t.goal:t.type==='number'?v>=1:t.type==='names'?d.names?.length>=3:t.type==='reading'?v>=20:!!v}).length,pct=Math.round(count/taskDefs.length*100);return <div key={n} title={`День ${n}: ${pct}%`} className="flex-1 flex flex-col justify-end items-center"><div className="w-full max-w-7 rounded-t-md bg-[#1d4d3c] opacity-80" style={{height:`${Math.max(3,pct)}%`}}/><span className="text-[9px] mt-1 text-gray-400">{n}</span></div>})}</div></div></section>}
+ </main>{toast&&<div className="fixed bottom-5 left-1/2 -translate-x-1/2 bg-[#12372A] text-white px-5 py-3 rounded-xl shadow-xl z-[60] text-sm">{toast}</div>}
+ {authModal&&<div className="modal" onClick={()=>setAuthModal(false)}><div className="card p-6" onClick={e=>e.stopPropagation()}><div className="flex justify-between"><h3 className="serif text-3xl">{authMode==='login'?'Вход':'Регистрация'}</h3><button onClick={()=>setAuthModal(false)}>✕</button></div>{!cloud&&<div className="mt-4 rounded-xl bg-[#f5efdf] p-3 text-sm">Для синхронизации на разных устройствах сначала подключите Supabase.</div>}<form className="mt-5 space-y-3" onSubmit={authenticate}><input className="field w-full" type="email" required placeholder="Email" value={email} onChange={e=>setEmail(e.target.value)}/><input className="field w-full" type="password" required minLength="6" placeholder="Пароль (минимум 6 символов)" value={password} onChange={e=>setPassword(e.target.value)}/><button disabled={authBusy} className="w-full rounded-xl bg-[#12372A] text-white py-3">{authMode==='login'?'Войти':'Создать аккаунт'}</button></form><button className="mt-4 text-sm text-[#6f806f]" onClick={()=>setAuthMode(authMode==='login'?'signup':'login')}>{authMode==='login'?'Нет аккаунта? Зарегистрироваться':'Уже есть аккаунт? Войти'}</button></div></div>}
+ {setupModal&&<div className="modal" onClick={()=>setSetupModal(false)}><div className="card p-6" onClick={e=>e.stopPropagation()}><h3 className="serif text-3xl">Подключить Supabase</h3><p className="text-sm text-gray-500 mt-2">Укажите URL проекта и anon/publishable key. SQL для таблицы приведён в README репозитория.</p><form className="mt-5 space-y-3" onSubmit={connectCloud}><input className="field w-full" required placeholder="https://xxx.supabase.co" value={cloudUrl} onChange={e=>setCloudUrl(e.target.value)}/><input className="field w-full" required placeholder="Anon key" value={cloudKey} onChange={e=>setCloudKey(e.target.value)}/><button className="w-full rounded-xl bg-[#12372A] text-white py-3">Подключить облако</button></form></div></div>}
+ </div>
 }
-
-document.getElementById("reset").onclick=function(){
-  if(!confirm("Сбросить весь прогресс?"))return;
-  st={};save();
-  var a=document.querySelectorAll("#days input");for(var i=0;i<a.length;i++)a[i].checked=false;upd();
-};
-document.getElementById("exp").onclick=function(){
-  var b=new Blob([JSON.stringify(st)],{type:"application/json"}),a=document.createElement("a");
-  a.href=URL.createObjectURL(b);a.download="rajab1448-progress.json";a.click();
-};
-document.getElementById("imp").onclick=function(){document.getElementById("file").click()};
-document.getElementById("file").onchange=function(e){
-  var f=e.target.files[0];if(!f)return;
-  var r=new FileReader();
-  r.onload=function(){
-    try{st=JSON.parse(r.result);save();
-      var a=document.querySelectorAll("#days input");for(var i=0;i<a.length;i++)a[i].checked=!!st[a[i].dataset.k];upd();
-    }catch(x){alert("Не удалось прочитать файл")}
-  };
-  r.readAsText(f);
-};
-upd();
+ReactDOM.createRoot(document.getElementById('root')).render(<App/>);
 </script>
 </body>
 </html>
